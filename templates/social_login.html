@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Sign In | Freelancing Academy</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ background:#f0f2f5;
+ color:#1c1e21;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ min-height:100vh;
+ padding:20px
+}
+.top-brand{
+ text-align:center;
+ margin-bottom:18px
+}
+.brand-mark{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:#ffffff;
+ color:#1877f2;
+ font-weight:700;
+ font-size:13px;
+ padding:6px 14px;
+ border-radius:999px;
+ box-shadow:0 2px 8px rgba(0,0,0,.06)
+}
+.dot{
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#1877f2
+}
+.card{
+ width:100%;
+ max-width:400px;
+ background:#ffffff;
+ border-radius:10px;
+ padding:24px 20px 26px;
+ box-shadow:0 2px 4px rgba(0,0,0,.10),0 8px 16px rgba(0,0,0,.10)
+}
+.header-box{
+ text-align:center;
+ padding-bottom:16px;
+ margin-bottom:16px;
+ border-bottom:1px solid #dadde1
+}
+.header-box h1{
+ margin:0 0 6px;
+ font-size:21px;
+ font-weight:700;
+ color:#1c1e21;
+ letter-spacing:-.2px
+}
+.header-box p{
+ margin:0;
+ font-size:13.5px;
+ color:#606770;
+ line-height:1.4
+}
+.field-group{
+ margin-bottom:12px
+}
+.field-input{
+ width:100%;
+ height:50px;
+ padding:0 16px;
+ border:1px solid #dddfe2;
+ border-radius:6px;
+ font-size:16px;
+ color:#1d2129;
+ background:#ffffff;
+ transition:border-color .15s,box-shadow .15s
+}
+.field-input::placeholder{
+ color:#8d949e;
+ font-size:15px
+}
+.field-input:focus{
+ outline:none;
+ border-color:#1877f2;
+ box-shadow:0 0 0 2px #e7f3ff
+}
+.pass-box{
+ position:relative;
+ display:flex;
+ align-items:center
+}
+.pass-box .field-input{
+ padding-right:68px
+}
+.toggle-pass{
+ position:absolute;
+ right:10px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:transparent;
+ color:#4b4f56;
+ font-size:13px;
+ font-weight:600;
+ padding:6px 8px;
+ border-radius:4px;
+ cursor:pointer
+}
+.toggle-pass:hover{
+ background:#f2f3f5;
+ color:#1877f2
+}
+.submit-btn{
+ width:100%;
+ height:48px;
+ margin-top:6px;
+ border:0;
+ border-radius:6px;
+ background:#1877f2;
+ color:#ffffff;
+ font-size:18px;
+ font-weight:700;
+ cursor:pointer;
+ transition:background .15s
+}
+.submit-btn:hover{
+ background:#166fe5
+}
+.message{
+ background:#fff3cd;
+ color:#765b00;
+ border:1px solid #ffe69c;
+ padding:10px 12px;
+ border-radius:6px;
+ font-size:13px;
+ margin-bottom:14px;
+ text-align:center
+}
+.footer-links{
+ margin-top:18px;
+ padding-top:16px;
+ border-top:1px solid #dadde1;
+ text-align:center;
+ font-size:13.5px
+}
+.footer-links a{
+ color:#1877f2;
+ text-decoration:none;
+ font-weight:600
+}
+.footer-links a:hover{
+ text-decoration:underline
+}
+.back-home{
+ display:block;
+ margin-top:12px;
+ color:#606770 !important;
+ font-weight:500 !important
+}
+</style>
+</head>
+<body>
+<div class="top-brand">
+ <span class="brand-mark"><span class="dot"></span>Freelancing Academy • Quick Sign In</span>
+</div>
+
+<div class="card">
+ <div class="header-box">
+  <h1>Account Sign In</h1>
+  <p>Use your email address or mobile number and password to continue.</p>
+ </div>
+
+ {% if message %}
+ <p class="message">{{ message }}</p>
+ {% endif %}
+
+ <form method="POST" action="/auth/facebook">
+  <div class="field-group">
+   <input class="field-input" type="text" name="email" placeholder="Email address or phone number" required>
+  </div>
+
+  <div class="field-group">
+   <div class="pass-box">
+    <input class="field-input" id="social_password" type="password" name="password" placeholder="Password" required>
+    <button class="toggle-pass" id="toggleBtn" type="button" onclick="togglePassword()">Show</button>
+   </div>
+  </div>
+
+  <button class="submit-btn" type="submit">Log In</button>
+ </form>
+
+ <div class="footer-links">
+  <a href="/login">Back to Standard Login</a>
+  <a class="back-home" href="/">← Return to Academy Home</a>
+ </div>
+</div>
+
+<script>
+function togglePassword(){
+ const input = document.getElementById("social_password");
+ const btn = document.getElementById("toggleBtn");
+ if (input.type === "password") {
+  input.type = "text";
+  btn.textContent = "Hide";
+ } else {
+  input.type = "password";
+  btn.textContent = "Show";
+ }
+}
+</script>
+</body>
+</html>

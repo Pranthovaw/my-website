@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancing Academy - বিনামূল্যে শিখুন</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f4f7fb;color:#102039}
+a{text-decoration:none}
+
+nav{
+ height:75px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:#0d1c33;color:white;
+}
+.logo{font-size:23px;font-weight:bold;color:#55e2b0}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{color:white;font-size:14px}
+.loginbtn,.cta{
+ background:#43d6a5;color:#07182b;padding:13px 22px;
+ border-radius:8px;font-weight:bold;display:inline-block
+}
+
+.hero{
+ min-height:480px;padding:60px 8%;display:flex;
+ align-items:center;justify-content:space-between;gap:30px;
+ overflow:hidden;color:white;
+ background:radial-gradient(circle at 75% 45%,#174d70,#102744 45%,#091629)
+}
+.hero-content{max-width:600px}
+.tag{color:#55e2b0;font-size:14px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.25;margin:20px 0}
+.hero h1 span{color:#55e2b0}
+.hero p{color:#d0deed;font-size:18px;line-height:1.8;margin-bottom:25px}
+.voice-btn{
+ margin-left:10px;padding:12px 16px;border:1px solid #55e2b0;
+ border-radius:8px;background:transparent;color:#55e2b0;cursor:pointer
+}
+
+/* 3D character */
+.hero-art{
+ width:340px;height:340px;flex-shrink:0;position:relative;
+ display:grid;place-items:center;perspective:800px
+}
+.orbit{
+ position:absolute;width:290px;height:290px;border:1px solid #4ce4bc66;
+ border-radius:50%;transform:rotateX(65deg) rotateZ(-25deg)
+}
+.glow{
+ position:absolute;width:230px;height:230px;border-radius:50%;
+ background:#21c8a255;filter:blur(40px)
+}
+.person{
+ position:relative;width:150px;height:270px;
+ animation:float 3s ease-in-out infinite;
+ filter:drop-shadow(0 15px 20px #0008);
+ transition:all .5s
+}
+.head{
+ position:absolute;top:5px;left:48px;width:58px;height:67px;
+ border-radius:45%;background:linear-gradient(135deg,#ffd4ad,#a96b53)
+}
+.hair{
+ position:absolute;top:0;left:45px;width:63px;height:29px;
+ border-radius:50% 50% 15% 15%;background:#172333;z-index:2
+}
+.body3d{
+ position:absolute;top:68px;left:25px;width:105px;height:120px;
+ border-radius:30px 30px 18px 18px;
+ background:linear-gradient(110deg,#48e2bd,#087d83 65%,#12465c);
+ box-shadow:inset -18px -8px 20px #062b4c
+}
+.arm{
+ position:absolute;top:82px;width:25px;height:105px;
+ border-radius:20px;background:linear-gradient(90deg,#168e91,#50e4c0)
+}
+.arm.left{left:10px;transform:rotate(15deg)}
+.arm.right{right:8px;transform:rotate(-25deg)}
+.leg{
+ position:absolute;top:178px;width:37px;height:78px;
+ border-radius:10px;background:linear-gradient(90deg,#172d4d,#426a91)
+}
+.leg.left{left:38px}.leg.right{right:34px}
+
+.person.female .hair{
+ left:37px;width:80px;height:75px;border-radius:48% 48% 30% 30%;
+ background:#34203b
+}
+.person.female .body3d{
+ background:linear-gradient(110deg,#ff8ac4,#a53f92 65%,#542b72);
+ border-radius:35px 35px 18px 18px
+}
+.person.female .arm{background:linear-gradient(90deg,#a53f92,#ff8ac4)}
+
+.float-card{
+ position:absolute;padding:12px 16px;background:#142e49;
+ border:1px solid #55e2b066;border-radius:12px;
+ color:#8ff5d3;box-shadow:0 12px 30px #0005;font-size:13px
+}
+.float-card.one{top:45px;right:-5px}
+.float-card.two{bottom:40px;left:-20px}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotateY(0)}
+ 50%{transform:translateY(-16px) rotateY(-7deg)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.change{animation:appear .8s ease}
+
+.section{padding:65px 7%;background:#f4f7fb}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:30px;margin-bottom:12px}
+.section-title p{color:#68778c}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px
+}
+.card{
+ background:white;border-radius:14px;padding:25px;
+ box-shadow:0 8px 28px #10203912;transition:.25s;
+ border:1px solid #edf0f5
+}
+.card:hover{transform:translateY(-7px);box-shadow:0 15px 30px #10203920}
+.emoji{font-size:36px;margin-bottom:15px}
+.card h3{margin-bottom:10px}
+.card p{color:#68778c;line-height:1.7;font-size:14px;margin-bottom:18px}
+.card a{color:#079b78;font-weight:bold;font-size:14px}
+
+.banner{
+ padding:55px 8%;text-align:center;
+ background:linear-gradient(110deg,#123d59,#10223e);color:white
+}
+.banner h2{font-size:28px;margin-bottom:13px}
+.banner p{color:#c5d6e8;margin-bottom:25px}
+footer{padding:28px;text-align:center;background:#071323;color:#9eb0c6}
+
+@media(max-width:700px){
+ nav{padding:0 5%;height:68px}
+ .navlinks{gap:10px}
+ .navlinks a:not(.loginbtn){display:none}
+ .hero{padding:45px 7%;text-align:center;flex-direction:column}
+ .hero-art{transform:scale(.85);margin-top:10px}
+ .voice-btn{margin:15px 0 0}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">Freelancing Academy</div>
+ <div class="navlinks">
+  <a href="#courses">কোর্সসমূহ</a>
+  <a href="#about">আমাদের সম্পর্কে</a>
+  <a class="loginbtn" href="/login">লগইন / রেজিস্টার</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="tag">শিখুন • অনুশীলন করুন • নিজের ভবিষ্যৎ গড়ুন</div>
+  <h1 id="bannerTitle">বিনামূল্যে শিখুন <span>সাইবার নিরাপত্তা</span></h1>
+  <p id="bannerText">প্রযুক্তির দক্ষতা অর্জন করুন। নিজের ক্যারিয়ার গড়ে তুলুন আমাদের একাডেমির সঙ্গে।</p>
+  <a class="cta" href="#courses">সব কোর্স দেখুন →</a>
+  <button class="voice-btn" onclick="speakMessage()">🔊 ভয়েস চালু করুন</button>
+ </div>
+
+ <div class="hero-art">
+  <div class="orbit"></div>
+  <div class="glow"></div>
+  <div class="person" id="person">
+   <div class="hair"></div>
+   <div class="head"></div>
+   <div class="body3d"></div>
+   <div class="arm left"></div>
+   <div class="arm right"></div>
+   <div class="leg left"></div>
+   <div class="leg right"></div>
+  </div>
+  <div class="float-card one">✦ ভবিষ্যৎ গড়ার দক্ষতা</div>
+  <div class="float-card two">⚡ হাতে-কলমে শিক্ষা</div>
+ </div>
+</section>
+
+<section class="section" id="courses">
+ <div class="section-title">
+  <h2>আমাদের শিক্ষার কোর্সসমূহ</h2>
+  <p>নিজের পছন্দের বিষয় বেছে নিন। বিনামূল্যে শিখুন, দক্ষতা তৈরি করুন।</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="emoji">🛡️</div>
+   <h3>সাইবার নিরাপত্তা</h3>
+   <p>অনলাইনে নিরাপদ থাকা, সিস্টেম সুরক্ষা এবং সাইবার আক্রমণ প্রতিরোধ শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">💻</div>
+   <h3>এথিক্যাল হ্যাকিং</h3>
+   <p>অনুমতি নিয়ে নিরাপদ ল্যাবে হ্যাকিং পরীক্ষা ও দুর্বলতা শনাক্ত করা শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🐧</div>
+   <h3>লিনাক্স</h3>
+   <p>লিনাক্স কমান্ড, সার্ভার পরিচালনা এবং সিস্টেম অ্যাডমিনিস্ট্রেশন শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🌐</div>
+   <h3>নেটওয়ার্কিং</h3>
+   <p>রাউটিং, সুইচিং, নেটওয়ার্ক নিরাপত্তা ও ট্রাবলশুটিং শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🎨</div>
+   <h3>ওয়েবসাইট ডিজাইন</h3>
+   <p>আধুনিক ও আকর্ষণীয় ওয়েবসাইটের ডিজাইন তৈরি করতে শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">⌨️</div>
+   <h3>ওয়েব ডেভেলপমেন্ট</h3>
+   <p>HTML, CSS, JavaScript ও Python দিয়ে ওয়েবসাইট তৈরি শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">📱</div>
+   <h3>অ্যাপ ডেভেলপমেন্ট</h3>
+   <p>মোবাইল অ্যাপ ও প্রয়োজনীয় সফটওয়্যার তৈরি করা শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">☁️</div>
+   <h3>ক্লাউড ও ডেভঅপস</h3>
+   <p>ক্লাউড সার্ভার, অটোমেশন ও সফটওয়্যার ডিপ্লয়মেন্ট শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🚀</div>
+   <h3>ফ্রিল্যান্সিং</h3>
+   <p>নিজের দক্ষতা দিয়ে অনলাইনে কাজ ও ক্যারিয়ার গড়ার পদ্ধতি শিখুন।</p>
+   <a href="/login">বিনামূল্যে শিখুন →</a>
+  </div>
+
+ </div>
+</section>
+
+<section class="banner" id="about">
+ <h2>দক্ষতা গড়ুন, আত্মবিশ্বাস বাড়ান</h2>
+ <p>আপনার প্রযুক্তি শিক্ষার যাত্রা শুরু হোক আজ থেকেই।</p>
+ <a class="cta" href="/login">আজই শুরু করুন</a>
+</section>
+
+<footer>© 2026 Freelancing Academy | বিনামূল্যে শিখুন • দক্ষতা গড়ুন</footer>
+
+<script>
+const slides=[
+ {
+  title:'বিনামূল্যে শিখুন <span>সাইবার নিরাপত্তা</span>',
+  text:'সাইবার নিরাপত্তা, এথিক্যাল হ্যাকিং ও ডিজিটাল সুরক্ষা শিখুন।'
+ },
+ {
+  title:'দক্ষ হোন <span>নেটওয়ার্কিংয়ে</span>',
+  text:'রাউটিং, সুইচিং, লিনাক্স ও বাস্তব নেটওয়ার্ক প্রযুক্তি শিখুন।'
+ },
+ {
+  title:'তৈরি করুন <span>নিজের ওয়েবসাইট</span>',
+  text:'আধুনিক ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট শিখুন।'
+ },
+ {
+  title:'তৈরি করুন <span>নিজের অ্যাপ</span>',
+  text:'মোবাইল অ্যাপ ও সফটওয়্যার তৈরি করার দক্ষতা অর্জন করুন।'
+ },
+ {
+  title:'শুরু করুন <span>ফ্রিল্যান্সিং</span>',
+  text:'বিনামূল্যে শিখুন এবং নিজের অনলাইন ক্যারিয়ার গড়ে তুলুন।'
+ }
+];
+
+let current=0;
+let female=false;
+
+setInterval(()=>{
+ current=(current+1)%slides.length;
+ female=!female;
+
+ document.getElementById('bannerTitle').innerHTML=slides[current].title;
+ document.getElementById('bannerText').textContent=slides[current].text;
+
+ const person=document.getElementById('person');
+ person.classList.toggle('female',female);
+ person.classList.add('change');
+
+ setTimeout(()=>person.classList.remove('change'),900);
+},5000);
+
+function speakMessage(){
+ if(!('speechSynthesis' in window)){
+  alert('আপনার ব্রাউজারে ভয়েস সুবিধা পাওয়া যাচ্ছে না।');
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const message=new SpeechSynthesisUtterance(
+  'আমাদের একাডেমিতে বিনামূল্যে কোর্স শিখুন। নিজের দক্ষতা গড়ে তুলুন।'
+ );
+ message.lang='bn-BD';
+ message.rate=0.9;
+ speechSynthesis.speak(message);
+}
+</script>
+
+</body>
+</html>

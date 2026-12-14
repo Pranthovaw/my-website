@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Freelancing Academy</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#101d38,#244d77);
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;color:#172033
+}
+.login-box{
+ background:white;width:100%;max-width:430px;
+ padding:38px;border-radius:16px;
+ box-shadow:0 15px 45px #0004
+}
+.logo{text-align:center;color:#20ad83;font-size:25px;font-weight:bold}
+h2{text-align:center;margin:25px 0 8px}
+.subtitle{text-align:center;color:#718096;margin-bottom:28px}
+label{display:block;font-weight:bold;margin:15px 0 8px}
+input{
+ width:100%;padding:14px;border:1px solid #d7deea;
+ border-radius:8px;font-size:15px
+}
+.password{display:flex;gap:8px}
+.password input{flex:1;min-width:0}
+.show{border:0;background:#eaf3f1;padding:0 12px;border-radius:8px;cursor:pointer}
+.options{display:flex;justify-content:space-between;align-items:center;margin:17px 0;font-size:13px}
+.options a,.register a{color:#159c76;text-decoration:none}
+.primary,.facebook{
+ display:block;width:100%;padding:14px;border:0;
+ border-radius:8px;text-align:center;font-size:15px;
+ font-weight:bold;cursor:pointer;text-decoration:none
+}
+.primary{background:#35c99a;color:#102039}
+.facebook{background:#1877f2;color:white;margin-top:13px}
+.divider{text-align:center;color:#8993a5;margin:20px 0}
+.register{text-align:center;margin-top:25px;font-size:14px}
+.message{background:#fff3cd;color:#765b00;padding:12px;border-radius:8px;font-size:13px}
+.back{text-align:center;margin-top:20px}
+.back a{color:#159c76;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="login-box">
+ <div class="logo">Freelancing Academy</div>
+ <h2>Welcome Back!</h2>
+ <p class="subtitle">Login to continue your learning journey.</p>
+
+ {% if message %}
+ <p class="message">{{ message }}</p>
+ {% endif %}
+
+ <form method="POST" action="/login">
+  <label>Email Address</label>
+  <input type="email" name="email" placeholder="Enter your email" required>
+
+  <label>Password</label>
+  <div class="password">
+   <input type="password" id="password" name="password"
+   placeholder="Enter your password" required>
+   <button class="show" type="button"
+   onclick="togglePassword()">Show</button>
+  </div>
+
+  <div class="options">
+   <label style="margin:0;font-weight:normal">
+    <input type="checkbox" name="remember" style="width:auto">
+    Remember Me
+   </label>
+   <a href="#">Forgot Password?</a>
+  </div>
+
+  <button class="primary" type="submit">Login</button>
+ </form>
+
+ <div class="divider">OR CONTINUE WITH</div>
+
+ <a class="facebook" href="/auth/facebook">
+  Continue with Facebook
+ </a>
+
+ <p class="register">
+  Don't have an account? <a href="#">Create Account</a>
+ </p>
+
+ <div class="back">
+  <a href="/">← Back to Home</a>
+ </div>
+</div>
+
+<script>
+function togglePassword(){
+ const p=document.getElementById("password");
+ p.type=p.type==="password"?"text":"password";
+}
+</script>
+</body>
+</html>

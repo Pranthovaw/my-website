@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | Freelancing Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fb;color:#172033}
+header{background:#142746;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+main{max-width:950px;margin:45px auto;padding:20px}
+.card{background:white;padding:32px;border-radius:16px;box-shadow:0 8px 25px #0001}
+h1{color:#159c76}
+h2{margin-top:30px}
+.resource{display:block;margin:13px 0;padding:17px;background:#eaf8f3;border-radius:10px;color:#087653;text-decoration:none}
+.resource:hover{background:#d5f1e7}
+.resource strong{display:block;margin-bottom:6px}
+.resource small{color:#47665b}
+.back{display:inline-block;margin-top:25px;color:#159c76}
+.notice{font-size:13px;color:#687386;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<strong>Freelancing Academy</strong>
+<a href="/logout">Logout</a>
+</header>
+<main>
+<div class="card">
+<h1>{{ title }}</h1>
+<p>স্বাগতম, {{ name }}! তোমার শেখার যাত্রা শুরু করো।</p>
+
+<h2>বাংলা ফ্রি শেখার ওয়েবসাইট ও কোর্স</h2>
+
+{% for resource in resources %}
+<a class="resource" href="{{ resource[1] }}" target="_blank" rel="noopener noreferrer">
+<strong>{{ resource[0] }} →</strong>
+<small>{{ resource[2] }}</small>
+</a>
+{% endfor %}
+
+<h2>বাংলা ভিডিও টিউটোরিয়াল</h2>
+<a class="resource" href="{{ youtube_url }}" target="_blank" rel="noopener noreferrer">
+<strong>YouTube বাংলা Tutorial →</strong>
+<small>এই Course-এর বাংলা ভিডিও খুঁজুন।</small>
+</a>
+
+<p class="notice">বাইরের ওয়েবসাইটে কিছু ফ্রি ও কিছু পেইড কোর্স থাকতে পারে। ভর্তি হওয়ার আগে কোর্সের মূল্য যাচাই করে নাও।</p>
+<a class="back" href="/">← সব Course দেখুন</a>
+</div>
+</main>
+</body>
+</html>

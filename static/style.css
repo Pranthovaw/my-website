@@ -1,0 +1,120 @@
+/* ===== FREELANCING ACADEMY NEW COLOR THEME ===== */
+
+:root {
+    --navy: #101b3d;
+    --mint: #36d6ae;
+    --text: #17213c;
+}
+
+/* Course Section */
+.section {
+    background: linear-gradient(180deg, #edf3ff, #f8faff) !important;
+}
+
+.section-title h2 {
+    color: #18264b;
+}
+
+.section-title p {
+    color: #68799b;
+}
+
+/* Individual Course Cards */
+.grid .card {
+    border: 1px solid transparent !important;
+    border-radius: 18px !important;
+    transition: all .3s ease !important;
+}
+
+.grid .card:nth-child(1) {
+    background: linear-gradient(135deg, #e1eaff, #f4f0ff) !important;
+    border-color: #b8c9ff !important;
+}
+.grid .card:nth-child(2) {
+    background: linear-gradient(135deg, #d9f8f0, #edfff8) !important;
+    border-color: #a3e8d5 !important;
+}
+.grid .card:nth-child(3) {
+    background: linear-gradient(135deg, #fff0d9, #fff9ed) !important;
+    border-color: #f5d5a1 !important;
+}
+.grid .card:nth-child(4) {
+    background: linear-gradient(135deg, #ffe1e9, #fff2f5) !important;
+    border-color: #f4b9ca !important;
+}
+.grid .card:nth-child(5) {
+    background: linear-gradient(135deg, #e3e0ff, #f4f1ff) !important;
+    border-color: #c3baff !important;
+}
+.grid .card:nth-child(6) {
+    background: linear-gradient(135deg, #dff3ff, #effaff) !important;
+    border-color: #addcf5 !important;
+}
+.grid .card:nth-child(7) {
+    background: linear-gradient(135deg, #fce4ff, #fff3ff) !important;
+    border-color: #e8b9ef !important;
+}
+.grid .card:nth-child(8) {
+    background: linear-gradient(135deg, #e0f2df, #f3fff0) !important;
+    border-color: #b9dfb4 !important;
+}
+.grid .card:nth-child(9) {
+    background: linear-gradient(135deg, #ffebd9, #fff5eb) !important;
+    border-color: #f2c9a5 !important;
+}
+
+.grid .card h3 {
+    color: #172746 !important;
+}
+
+.grid .card p {
+    color: #53627c !important;
+}
+
+.grid .card a {
+    color: #087c70 !important;
+    font-weight: 700;
+}
+
+.grid .card:hover {
+    transform: translateY(-9px) scale(1.015) !important;
+    box-shadow: 0 18px 35px #17274625 !important;
+}
+
+/* Course Emoji */
+.grid .card .emoji {
+    filter: drop-shadow(0 4px 5px #17274620);
+}
+
+/* About Banner */
+.banner {
+    background: linear-gradient(120deg, #142b58, #214d75, #087f78) !important;
+    color: white !important;
+}
+
+.banner h2 {
+    color: #ffffff !important;
+}
+
+.banner p {
+    color: #d6f4ef !important;
+}
+
+.banner .cta {
+    background: linear-gradient(135deg, #5af0bd, #b1f5d9) !important;
+    color: #102b3c !important;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(100deg, #091329, #17294a) !important;
+    color: #c6d6ef !important;
+    border-top: 3px solid #36d6ae;
+}
+
+/* Responsive */
+@media(max-width:700px) {
+    .grid .card:hover {
+        transform: translateY(-4px) !important;
+    }
+}
